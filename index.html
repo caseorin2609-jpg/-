@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOLE ATELIER — 스니커즈 편집샵</title>
+<meta name="claude:search" content="가상의 스니커즈 편집샵 SOLE ATELIER의 메인 홈페이지 시안. 큰 사진 한 장의 시즌 히어로, 가로 스크롤 컬렉션, 트렌딩 그리드, 스포트라이트 상품, 스토리, 뉴스레터, 푸터로 구성된 커머스형 레이아웃. 흰 바탕에 블랙 타이포의 깔끔한 쇼핑몰 랜딩 페이지." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --ink: #111111;
+    --ink-2: #4a4a4a;
+    --ink-3: #8a8a8a;
+    --line: #e6e6e6;
+    --bg: #ffffff;
+    --bg-soft: #f5f5f3;
+    --pad: clamp(20px, 3.4vw, 48px);
+    --radius: 0px;
+    --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  ul { list-style: none; }
+
+  /* ---------- Header ---------- */
+  .header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: saturate(180%) blur(12px); transition: transform .3s ease; }
+  .header.hide { transform: translateY(-100%); }
+  .header__inner { height: 60px; padding: 0 var(--pad); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  .logo { font-weight: 800; font-size: 17px; letter-spacing: .18em; }
+  .logo span { font-weight: 300; }
+  .gnb { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
+  .gnb a { position: relative; padding: 4px 0; }
+  .gnb a::after { content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1.5px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+  .gnb a:hover::after { transform: scaleX(1); }
+  .util { display: flex; justify-content: flex-end; gap: 6px; }
+  .icon-btn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; transition: background .2s; position: relative; }
+  .icon-btn:hover { background: var(--bg-soft); }
+  .icon-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+  .badge { position: absolute; top: 5px; right: 4px; min-width: 15px; height: 15px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
+  .menu-btn { display: none; }
+
+  /* ---------- Promo bar ---------- */
+  .promo { background: var(--bg-soft); text-align: center; padding: 11px var(--pad); font-size: 13px; line-height: 1.5; }
+  .promo strong { font-weight: 600; }
+  .promo a { display: inline-block; margin-top: 2px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; color: var(--ink-2); }
+
+  /* ---------- Hero ---------- */
+  .hero { margin-bottom: 72px; }
+  .hero__media { position: relative; height: calc(100svh - 124px); min-height: 520px; max-height: 960px; overflow: hidden; color: #fff; }
+  .hero__media img { object-position: 38% 55%; transform: scale(1.08); animation: heroZoom 2.4s cubic-bezier(.2,.7,.2,1) forwards; }
+  @keyframes heroZoom { to { transform: scale(1); } }
+  .hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 45%, rgba(0,0,0,0) 70%), linear-gradient(to right, rgba(0,0,0,.25), rgba(0,0,0,0) 60%); }
+  .hero__copy { position: absolute; z-index: 1; left: var(--pad); right: var(--pad); bottom: clamp(40px, 7vh, 80px); max-width: 640px; }
+  .hero__copy > * { opacity: 0; transform: translateY(18px); animation: heroIn .9s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero__copy > :nth-child(2) { animation-delay: .12s; }
+  .hero__copy > :nth-child(3) { animation-delay: .24s; }
+  .hero__copy > :nth-child(4) { animation-delay: .36s; }
+  @keyframes heroIn { to { opacity: 1; transform: none; } }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .hero__copy h1 { font-size: clamp(38px, 5.6vw, 72px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.12; margin: 16px 0 18px; }
+  .hero__copy p { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.6; opacity: .92; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; transition: opacity .2s, transform .2s; }
+  .btn:hover { opacity: .78; }
+  .btn--light { background: #fff; color: var(--ink); }
+  .btn--sm { height: 34px; padding: 0 16px; font-size: 13px; }
+  .hero__copy .btn { margin-top: 26px; }
+
+  /* ---------- Section common ---------- */
+  .section { padding: 24px 0 88px; }
+  .section__head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 var(--pad); margin-bottom: 22px; gap: 16px; }
+  .section__title { font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.02em; }
+  .section__sub { font-size: 14px; color: var(--ink-2); margin-top: 6px; }
+  .arrows { display: flex; gap: 10px; flex-shrink: 0; }
+  .arrow { width: 44px; height: 44px; border-radius: 50%; background: var(--bg-soft); display: grid; place-items: center; transition: background .2s, opacity .2s; }
+  .arrow:hover { background: #e7e7e5; }
+  .arrow:disabled { opacity: .35; cursor: default; }
+  .arrow svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.8; fill: none; }
+
+  /* ---------- Carousel ---------- */
+  .track { display: grid; grid-auto-flow: column; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); padding: 0 var(--pad); scrollbar-width: none; }
+  .track::-webkit-scrollbar { display: none; }
+  .track > * { scroll-snap-align: start; }
+  .track--cat { grid-auto-columns: calc((100% - var(--pad) * 2 - 24px) / 2.35); }
+  .cat-card { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-soft); }
+  .cat-card img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+  .cat-card:hover img { transform: scale(1.05); }
+  .cat-card .chip { position: absolute; left: 24px; bottom: 24px; }
+  .chip { display: inline-flex; align-items: center; height: 34px; padding: 0 16px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 600; }
+
+  /* ---------- Trending ---------- */
+  .trend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 var(--pad); }
+  .trend-card { position: relative; aspect-ratio: 4 / 3; overflow: hidden; color: #fff; }
+  .trend-card img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+  .trend-card:hover img { transform: scale(1.04); }
+  .trend-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 55%); }
+  .trend-card__body { position: absolute; z-index: 1; left: clamp(20px, 3vw, 40px); bottom: clamp(20px, 3vw, 40px); right: 20px; }
+  .trend-card__body span { font-size: 13px; font-weight: 500; opacity: .9; }
+  .trend-card__body h3 { font-size: clamp(20px, 2.2vw, 28px); font-weight: 700; letter-spacing: -0.03em; margin: 6px 0 18px; }
+
+  /* ---------- Spotlight ---------- */
+  .spotlight { text-align: center; padding: 96px var(--pad) 104px; background: linear-gradient(#fff, var(--bg-soft) 50%, #fff); }
+  .spotlight h2 { font-size: clamp(40px, 6vw, 76px); font-weight: 900; letter-spacing: -0.03em; line-height: 1; }
+  .spotlight p { max-width: 520px; margin: 18px auto 52px; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+  .spot-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 32px 20px; max-width: 1080px; margin: 0 auto; }
+  .spot-item { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 13px; font-weight: 500; }
+  .spot-item .thumb { width: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); transition: transform .35s, box-shadow .35s; }
+  .spot-item:hover .thumb { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.1); }
+
+  /* ---------- Story ---------- */
+  .track--story { grid-auto-columns: calc((100% - var(--pad) * 2 - 12px) / 1.6); }
+  .story-card .media { aspect-ratio: 16 / 10; overflow: hidden; }
+  .story-card img { filter: grayscale(1) contrast(1.05); transition: filter .6s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .story-card:hover img { filter: grayscale(0); transform: scale(1.03); }
+  .story-card h3 { font-size: 17px; font-weight: 600; margin: 20px 0 8px; }
+  .story-card p { font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+
+  /* ---------- Newsletter ---------- */
+  .news { margin: 0 var(--pad) 88px; padding: 56px clamp(24px, 5vw, 72px); background: var(--ink); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .news h3 { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; letter-spacing: -0.03em; }
+  .news p { font-size: 14px; color: #b5b5b5; margin-top: 8px; }
+  .news form { display: flex; gap: 8px; flex: 1; max-width: 440px; min-width: 260px; }
+  .news input { flex: 1; height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid #444; background: transparent; color: #fff; font: inherit; font-size: 14px; outline: none; }
+  .news input:focus { border-color: #fff; }
+  .news .btn { height: 46px; }
+
+  /* ---------- Footer ---------- */
+  .footer { border-top: 1px solid var(--line); padding: 48px var(--pad) 40px; font-size: 13px; color: var(--ink-2); }
+  .footer__cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .acc__btn { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; color: var(--ink); padding: 6px 0 14px; cursor: default; }
+  .acc__btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.8; display: none; transition: transform .25s; }
+  .acc__panel li { margin-bottom: 11px; }
+  .acc__panel a:hover { color: var(--ink); }
+  .footer__mid { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .footer__links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .footer__links a:hover { color: var(--ink); }
+  .footer__links .strong { font-weight: 700; color: var(--ink); }
+  .region { display: inline-flex; align-items: center; gap: 6px; }
+  .region svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.6; }
+  .biz { margin-top: 24px; font-size: 12px; line-height: 1.9; color: var(--ink-3); }
+
+  /* ---------- Mobile drawer ---------- */
+  .drawer { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+  .drawer__dim { position: absolute; inset: 0; background: rgba(0,0,0,.35); opacity: 0; transition: opacity .3s; }
+  .drawer__panel { position: absolute; top: 0; right: 0; height: 100%; width: min(84vw, 360px); background: #fff; padding: 20px 28px; transform: translateX(100%); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .drawer.open { pointer-events: auto; }
+  .drawer.open .drawer__dim { opacity: 1; }
+  .drawer.open .drawer__panel { transform: none; }
+  .drawer__close { margin-left: auto; display: grid; }
+  .drawer nav a { display: block; font-size: 24px; font-weight: 600; padding: 12px 0; letter-spacing: -0.02em; }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 960px) {
+    .gnb { display: none; }
+    .header__inner { grid-template-columns: 1fr auto; }
+    .menu-btn { display: grid; }
+    .track--cat { grid-auto-columns: 72%; }
+    .track--story { grid-auto-columns: 84%; }
+    .spot-grid { grid-template-columns: repeat(4, 1fr); }
+    .footer__cols { grid-template-columns: 1fr; gap: 0; }
+    .acc { border-bottom: 1px solid var(--line); }
+    .acc__btn { padding: 18px 0; cursor: pointer; }
+    .acc__btn svg { display: block; }
+    .acc__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .acc__panel > ul { overflow: hidden; }
+    .acc.open .acc__panel { grid-template-rows: 1fr; }
+    .acc.open .acc__panel > ul { padding-bottom: 12px; }
+    .acc.open .acc__btn svg { transform: rotate(180deg); }
+  }
+  @media (max-width: 640px) {
+    .hero__media { height: 82vh; min-height: 520px; }
+    .hero__media img { object-position: 30% 50%; }
+    .trend { grid-template-columns: 1fr; }
+    .trend-card { aspect-ratio: 1 / 1; }
+    .spot-grid { grid-template-columns: repeat(3, 1fr); gap: 24px 14px; }
+    .arrows { display: none; }
+    .util .hide-sm { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    .reveal, .hero__copy > *, .hero__media img { opacity: 1; transform: none; animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="header" id="header">
+  <div class="header__inner">
+    <a href="#" class="logo" aria-label="SOLE ATELIER 홈">SOLE<span>ATELIER</span></a>
+    <nav class="gnb" aria-label="주요 메뉴">
+      <a href="#new">New</a>
+      <a href="#collection">Men</a>
+      <a href="#collection">Women</a>
+      <a href="#spotlight">Brands</a>
+      <a href="#trending">Sale</a>
+    </nav>
+    <div class="util">
+      <button class="icon-btn" aria-label="검색"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+      <button class="icon-btn hide-sm" aria-label="위시리스트"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/></svg></button>
+      <button class="icon-btn" aria-label="마이페이지"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.2 7.5-5.2s6.2 1.6 7.5 5.2"/></svg></button>
+      <button class="icon-btn" aria-label="장바구니"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge">2</span></button>
+      <button class="icon-btn menu-btn" id="menuOpen" aria-label="메뉴 열기"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Promo ===== -->
+<div class="promo">
+  <strong>연말 프로모션</strong> (12월 15일 – 12월 31일) 전 상품 추가 20% 할인<br />
+  <a href="#">자세히 보기</a>
+</div>
+
+<main>
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="new">
+    <div class="hero__media">
+      <img src="images/tan.jpg" alt="머스터드 패브릭 위에 놓인 탄 컬러 캔버스 스니커즈" fetchpriority="high" />
+      <div class="hero__copy">
+        <p class="eyebrow">2026 Fall · Winter Edit</p>
+        <h1>계절을 채우는<br />클래식 무드</h1>
+        <p>따뜻한 소재와 깊은 컬러, 이번 시즌 SOLE ATELIER가 고른 스니커즈.</p>
+        <a href="#collection" class="btn btn--light">컬렉션 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Category carousel ===== -->
+  <section class="section" id="collection">
+    <div class="section__head reveal">
+      <h2 class="section__title">이번 시즌 컬렉션을 만나 보세요</h2>
+      <div class="arrows" data-for="catTrack">
+        <button class="arrow" data-dir="-1" aria-label="이전"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arrow" data-dir="1" aria-label="다음"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="track track--cat" id="catTrack">
+      <a href="#" class="cat-card"><img src="images/white.jpg" alt="" loading="lazy" /><span class="chip">미니멀</span></a>
+      <a href="#" class="cat-card"><img src="images/red.jpg" alt="" loading="lazy" /><span class="chip">러닝</span></a>
+      <a href="#" class="cat-card"><img src="images/tan.jpg" alt="" loading="lazy" /><span class="chip">워크웨어</span></a>
+      <a href="#" class="cat-card"><img src="images/volt.jpg" alt="" loading="lazy" /><span class="chip">트레이닝</span></a>
+      <a href="#" class="cat-card"><img src="images/court.jpg" alt="" loading="lazy" /><span class="chip">코트 클래식</span></a>
+      <a href="#" class="cat-card"><img src="images/orange.jpg" alt="" loading="lazy" /><span class="chip">레트로</span></a>
+    </div>
+  </section>
+
+  <!-- ===== Trending ===== -->
+  <section class="section" id="trending">
+    <div class="section__head reveal">
+      <h2 class="section__title">Trending Now</h2>
+    </div>
+    <div class="trend">
+      <a href="#" class="trend-card reveal">
+        <img src="images/street.jpg" alt="" loading="lazy" />
+        <div class="trend-card__body"><span>청키 스니커즈</span><h3>도시를 걷는 가장 편한 방법</h3><span class="btn btn--light btn--sm">더 알아보기</span></div>
+      </a>
+      <a href="#" class="trend-card reveal">
+        <img src="images/olive.jpg" alt="" loading="lazy" />
+        <div class="trend-card__body"><span>어스 톤 컬렉션</span><h3>겨울에 어울리는 올리브 & 카키</h3><span class="btn btn--light btn--sm">구매하기</span></div>
+      </a>
+      <a href="#" class="trend-card reveal">
+        <img src="images/orange.jpg" alt="" loading="lazy" />
+        <div class="trend-card__body" style="color:#111"><span>레트로 러너</span><h3>다시 돌아온 90년대 실루엣</h3><span class="btn btn--sm">구매하기</span></div>
+      </a>
+      <a href="#" class="trend-card reveal">
+        <img src="images/court.jpg" alt="" loading="lazy" />
+        <div class="trend-card__body"><span>올 화이트</span><h3>어떤 룩에도 어울리는 기본</h3><span class="btn btn--light btn--sm">구매하기</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== Spotlight ===== -->
+  <section class="spotlight" id="spotlight">
+    <div class="reveal">
+      <h2>SPOTLIGHT</h2>
+      <p>기능과 디자인 모두 놓치지 않은 이번 주 에디터 픽.<br />지금 가장 주목받는 스타일을 한눈에 살펴보세요.</p>
+    </div>
+    <div class="spot-grid reveal">
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/white.jpg" alt="" loading="lazy" /></div>스튜디오 로우</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/red.jpg" alt="" loading="lazy" /></div>플라이 러너</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/tan.jpg" alt="" loading="lazy" /></div>캔버스 워크</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/volt.jpg" alt="" loading="lazy" /></div>볼트 트레이너</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/blue.jpg" alt="" loading="lazy" /></div>코트 미드</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/teal.jpg" alt="" loading="lazy" /></div>엘리트 레이서</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/burgundy.jpg" alt="" loading="lazy" /></div>스케이트 클래식</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/olive.jpg" alt="" loading="lazy" /></div>올리브 247</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/street.jpg" alt="" loading="lazy" /></div>어반 청키</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/court.jpg" alt="" loading="lazy" /></div>퍼포레이티드</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/orange.jpg" alt="" loading="lazy" /></div>에어 레트로</a>
+      <a href="#" class="spot-item"><div class="thumb"><img src="images/white.jpg" alt="" loading="lazy" style="object-position:70% 50%" /></div>스타 패치</a>
+    </div>
+  </section>
+
+  <!-- ===== Story ===== -->
+  <section class="section" id="story">
+    <div class="section__head reveal">
+      <div>
+        <h2 class="section__title" style="font-size:clamp(24px,2.6vw,32px)">아틀리에 스토리</h2>
+        <p class="section__sub">한 켤레의 신발에 담긴 사람과 이야기를 소개합니다.</p>
+      </div>
+      <div class="arrows" data-for="storyTrack">
+        <button class="arrow" data-dir="-1" aria-label="이전"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="arrow" data-dir="1" aria-label="다음"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="track track--story" id="storyTrack">
+      <a href="#" class="story-card"><div class="media"><img src="images/tan.jpg" alt="" loading="lazy" /></div><h3>작업복에서 시작된 스니커즈</h3><p>튼튼한 캔버스와 스티치, 워크웨어가 스트리트로 오기까지의 이야기.</p></a>
+      <a href="#" class="story-card"><div class="media"><img src="images/red.jpg" alt="" loading="lazy" /></div><h3>가벼움을 향한 집착</h3><p>더 가볍고 더 빠르게. 러닝화 소재의 진화를 따라가 봅니다.</p></a>
+      <a href="#" class="story-card"><div class="media"><img src="images/white.jpg" alt="" loading="lazy" /></div><h3>화이트 스니커즈를 오래 신는 법</h3><p>소재별 관리법부터 보관 팁까지, 아틀리에가 알려 드립니다.</p></a>
+    </div>
+  </section>
+
+  <!-- ===== Newsletter ===== -->
+  <section class="news reveal">
+    <div>
+      <h3>새로운 드롭 소식을 가장 먼저.</h3>
+      <p>뉴스레터를 구독하고 첫 구매 10% 쿠폰을 받아 보세요.</p>
+    </div>
+    <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='구독 완료'; this.reset();">
+      <input id="newsEmail" type="email" required placeholder="이메일 주소" aria-label="이메일 주소" />
+      <button class="btn btn--light" type="submit">구독하기</button>
+    </form>
+  </section>
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="footer__cols">
+    <div class="acc open">
+      <button class="acc__btn">안내<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="acc__panel"><ul>
+        <li><a href="#">멤버 가입</a></li><li><a href="#">매장 찾기</a></li><li><a href="#">사이즈 가이드</a></li><li><a href="#">기프트 카드</a></li>
+      </ul></div>
+    </div>
+    <div class="acc">
+      <button class="acc__btn">멤버 혜택<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="acc__panel"><ul>
+        <li><a href="#">등급별 혜택</a></li><li><a href="#">생일 쿠폰</a></li><li><a href="#">무료 배송 & 반품</a></li>
+      </ul></div>
+    </div>
+    <div class="acc">
+      <button class="acc__btn">고객센터<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="acc__panel"><ul>
+        <li><a href="#">주문 배송 조회</a></li><li><a href="#">교환 및 반품</a></li><li><a href="#">자주 묻는 질문</a></li><li><a href="#">1:1 문의</a></li>
+      </ul></div>
+    </div>
+    <div class="acc">
+      <button class="acc__btn">회사 소개<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="acc__panel"><ul>
+        <li><a href="#">브랜드 스토리</a></li><li><a href="#">입점 문의</a></li><li><a href="#">채용</a></li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="footer__mid">
+    <div class="footer__links">
+      <span>© 2026 SOLE ATELIER. All Rights Reserved</span>
+      <a href="#">이용약관</a><a href="#" class="strong">개인정보처리방침</a><a href="#">쿠키 설정</a>
+    </div>
+    <span class="region"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg>대한민국</span>
+  </div>
+
+  <p class="biz">
+    (주)솔아틀리에 · 대표 홍길동 · 서울특별시 성동구 성수이로 00, 0층 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-서울성동-0000호<br />
+    고객센터 1600-0000 (평일 10:00 – 18:00) · hello@sole-atelier.example
+  </p>
+</footer>
+
+<!-- ===== Mobile drawer ===== -->
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__dim" data-close></div>
+  <div class="drawer__panel">
+    <button class="icon-btn drawer__close" data-close aria-label="메뉴 닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <nav>
+      <a href="#new" data-close>New</a><a href="#collection" data-close>Men</a><a href="#collection" data-close>Women</a><a href="#spotlight" data-close>Brands</a><a href="#trending" data-close>Sale</a>
+    </nav>
+  </div>
+</div>
+
+<script>
+  // Carousel arrows
+  document.querySelectorAll('.arrows').forEach(group => {
+    const track = document.getElementById(group.dataset.for);
+    const [prev, next] = group.querySelectorAll('.arrow');
+    const step = () => track.firstElementChild.getBoundingClientRect().width + 12;
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    };
+    group.querySelectorAll('.arrow').forEach(b =>
+      b.addEventListener('click', () => track.scrollBy({ left: step() * b.dataset.dir, behavior: 'smooth' })));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
+  // Hide header on scroll down
+  let lastY = 0;
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    header.classList.toggle('hide', y > lastY && y > 200);
+    lastY = y;
+  }, { passive: true });
+
+  // Mobile drawer
+  const drawer = document.getElementById('drawer');
+  document.getElementById('menuOpen').addEventListener('click', () => { drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false'); });
+  drawer.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); }));
+
+  // Footer accordion (mobile)
+  document.querySelectorAll('.acc__btn').forEach(btn =>
+    btn.addEventListener('click', () => { if (innerWidth <= 960) btn.parentElement.classList.toggle('open'); }));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
