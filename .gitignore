@@ -1,0 +1,7 @@
+# 원본 고해상도 사진은 제외 (웹용은 images/에 있음)
+*.jpg
+*.jpeg
+!images/*.jpg
+
+# macOS
+.DS_Store
