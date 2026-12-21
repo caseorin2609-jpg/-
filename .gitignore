@@ -5,3 +5,12 @@
 
 # macOS
 .DS_Store
+
+# 최상단에 넣은 다른 형식의 원본 사진
+/*.png
+/*.webp
+/*.heic
+/*.avif
+
+# 로컬 미리보기 설정
+.claude/
