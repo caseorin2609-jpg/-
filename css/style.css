@@ -154,7 +154,6 @@ ul { list-style: none; }
   .menu-btn { display: grid; }
   .track--cat { grid-auto-columns: 72%; }
   .track--story { grid-auto-columns: 84%; }
-  .spot-grid { grid-template-columns: repeat(4, 1fr); }
   .footer__cols { grid-template-columns: 1fr; gap: 0; }
   .acc { border-bottom: 1px solid var(--line); }
   .acc__btn { padding: 18px 0; cursor: pointer; }

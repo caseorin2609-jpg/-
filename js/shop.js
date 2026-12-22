@@ -79,7 +79,7 @@
   const card = p => `
     <article class="item">
       <div class="item__img">${p.img
-        ? `<img src="images/${p.img}" alt="${p.brand} ${p.name}" loading="lazy" />`
+        ? `<img src="images/${p.img}" alt="${p.brand} ${p.name}" style="object-position:${p.pos}" loading="lazy" />`
         : `<div class="item__empty"><svg viewBox="0 0 64 64" aria-hidden="true">${ICONS[p.cat]}</svg>사진 준비 중</div>`}</div>
       ${p.sale ? '<p class="item__tag">할인</p>' : p.isNew ? '<p class="item__tag">신제품</p>' : ''}
       <h2>${p.name}</h2>
